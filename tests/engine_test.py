@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.options import BaseBundleOptions
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from gen_stm32.engine import GenSTM32
 from gen_stm32.setup.bundle import GenSTM32Bundle

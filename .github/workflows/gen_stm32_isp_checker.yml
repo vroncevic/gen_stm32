@@ -8,13 +8,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'gen_stm32/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_stm32/**/*.py'
-      - 'setup.py'
-
 jobs:
   isp_gate:
     runs-on: ubuntu-latest
