@@ -4,7 +4,7 @@
 Module
     icommand_executor.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_stm32 is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,18 +24,17 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_stm32'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_stm32'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_stm32/blob/dev/LICENSE'
-__version__ = '1.2.6'
+__version__ = '1.2.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
 
 
-# pylint: disable=too-few-public-methods
 @runtime_checkable
-class ICommandExecutor[ParametersType, ReturnType, ServiceType](Protocol):
+class ICommandExecutor[DefinitionType, ParametersType, ReturnType, ServiceType](Protocol):
     '''
         Abstract ICommandExecutor strategy interface.
 
@@ -43,6 +42,7 @@ class ICommandExecutor[ParametersType, ReturnType, ServiceType](Protocol):
 
             :methods:
                 | execute - Executes the command strategy.
+                | get_definition - Returns the command definition metadata.
     '''
 
     def execute(self, *, params: ParametersType, service: ServiceType) -> ReturnType:
@@ -52,4 +52,11 @@ class ICommandExecutor[ParametersType, ReturnType, ServiceType](Protocol):
             :param params: The command parameters parsed from CLI.
             :param service: The service instance.
             :return: The execution result.
+        '''
+
+    def get_definition(self) -> DefinitionType:
+        '''
+            Returns the command definition metadata.
+
+            :return: The command definition metadata.
         '''

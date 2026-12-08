@@ -1,3 +1,55 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_stm32"
+version = "1.2.7"
+description = "STM32 project skeleton generator"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "STM",
+    "STM32",
+    "project",
+    "C",
+    "Unix",
+    "Linux",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_stm32/"
+Repository = "https://github.com/vroncevic/gen_stm32"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_stm32*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_stm32 = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_stm32 = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

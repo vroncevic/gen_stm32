@@ -25,7 +25,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
 
         subp = SubProcessor(mock_gen)
         self.assertEqual(subp._generator, mock_gen)
@@ -37,7 +37,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
         mock_gen.generate = Mock(return_value=True)
 
         mock_walk.return_value = [
@@ -61,7 +61,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
         mock_gen.generate = Mock(return_value=False)
 
         subp = SubProcessor(mock_gen)
@@ -76,7 +76,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
         mock_gen.generate = Mock(side_effect=Exception('Generation error'))
 
         subp = SubProcessor(mock_gen)
@@ -91,7 +91,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
         mock_gen.is_initialized = Mock(return_value=True)
 
         subp = SubProcessor(mock_gen)
@@ -102,7 +102,7 @@ class TestSubProcessor(unittest.TestCase):
         mock_context = Mock()
         mock_context.logger = mock_logger
         mock_gen = Mock(spec=IGeneratorManager)
-        mock_gen.get_context = Mock(return_value=mock_context)
+        mock_gen.get_bundle = Mock(return_value=Mock(context_bundle=mock_context))
 
         subp = SubProcessor(mock_gen)
         self.assertIsInstance(str(subp), str)

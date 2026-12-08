@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_stm32 is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -20,6 +20,8 @@ Info
 '''
 
 from __future__ import annotations
+
+from os.path import abspath, dirname, join
 
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.bundle import BaseBundle
@@ -44,10 +46,10 @@ from gen_stm32.infrastructure.command.gen_stm32_command_definition import GenSTM
 from gen_stm32.infrastructure.command.gen_stm32_command_executor import GenSTM32CommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_stm32'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_stm32'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_stm32/blob/dev/LICENSE'
-__version__ = '1.2.6'
+__version__ = '1.2.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -66,7 +68,10 @@ class GenSTM32BundleFactory:
                 | get_version - Returns the factory version.
     '''
 
-    _info_file: str = 'gen_stm32/infrastructure/config/gen_stm32.cfg'
+    _info_file: str = join(
+        dirname(dirname(abspath(__file__))),
+        'infrastructure', 'config', 'gen_stm32.cfg'
+    )
 
     @classmethod
     def create_bundle(cls, options: GenSTM32BundleOptions | None = None) -> GenSTM32Bundle:

@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>gen_stm32.setup.validator &#8212; gen_stm32 https://github.com/vroncevic/gen_stm32/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <title>gen_stm32.setup.validator &#8212; gen_stm32 1.2.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
-    <script src="../../../_static/documentation_options.js?v=39418e35"></script>
+    <script src="../../../_static/documentation_options.js?v=a5753347"></script>
     <script src="../../../_static/doctools.js?v=888ff710"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
@@ -24,7 +24,7 @@
         <li class="right" >
           <a href="../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">gen_stm32 https://github.com/vroncevic/gen_stm32/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">gen_stm32 1.2.7 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">gen_stm32.setup.validator</a></li> 
       </ul>
@@ -38,11 +38,11 @@
   <h1>Source code for gen_stm32.setup.validator</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    validator.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    gen_stm32 is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,34 +55,35 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    A validator for the gen_stm32 bundle.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.base.setup.bundle</span> <span class="kn">import</span> <span class="n">BaseBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions</span> <span class="kn">import</span> <span class="n">ATSValueError</span><span class="p">,</span> <span class="n">ATSTypeError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.base.setup.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_type_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
 
-<span class="kn">from</span> <span class="nn">gen_stm32.setup.bundle</span> <span class="kn">import</span> <span class="n">GenSTM32Bundle</span>
-<span class="kn">from</span> <span class="nn">gen_stm32.core.service.iservice</span> <span class="kn">import</span> <span class="n">IService</span>
-<span class="kn">from</span> <span class="nn">gen_stm32.core.service.isubprocessor</span> <span class="kn">import</span> <span class="n">ISubProcessor</span>
-<span class="kn">from</span> <span class="nn">gen_stm32.infrastructure.cli.icli</span> <span class="kn">import</span> <span class="n">ICLI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gen_stm32.setup.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenSTM32Bundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gen_stm32.core.service.iservice</span><span class="w"> </span><span class="kn">import</span> <span class="n">IService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gen_stm32.core.service.isubprocessor</span><span class="w"> </span><span class="kn">import</span> <span class="n">ISubProcessor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gen_stm32.infrastructure.cli.icli</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICLI</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/gen_stm32&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/gen_stm32/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.2.6&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/gen_stm32'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/gen_stm32/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.2.7'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="GenSTM32BundleValidator">
 <a class="viewcode-back" href="../../../gen_stm32.setup.validator.html#gen_stm32.setup.validator.GenSTM32BundleValidator">[docs]</a>
-<span class="k">class</span> <span class="nc">GenSTM32BundleValidator</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GenSTM32BundleValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        A validator for the gen_stm32 bundle.</span>
 
 <span class="sd">        It defines:</span>
@@ -90,13 +91,13 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | validate - Validates the gen_stm32 bundle.</span>
 <span class="sd">                | is_valid - Checks if the gen_stm32 bundle is valid.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
 <div class="viewcode-block" id="GenSTM32BundleValidator.validate">
 <a class="viewcode-back" href="../../../gen_stm32.setup.validator.html#gen_stm32.setup.validator.GenSTM32BundleValidator.validate">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">validate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">GenSTM32Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">GenSTM32Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Validates the gen_stm32 bundle.</span>
 
 <span class="sd">            :param bundle: The gen_stm32 bundle to be validated.</span>
@@ -104,18 +105,18 @@
 <span class="sd">                | ATSValueError: The gen_stm32 bundle must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The gen_stm32 bundle must be an instance of GenSTM32Bundle and</span>
 <span class="sd">                |                its attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;gen_stm32_bundle_validator::validate(...)&#39;</span>
-        <span class="n">msg_bundle_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the gen_stm32 bundle must be provided&#39;</span>
-        <span class="n">msg_bundle_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the gen_stm32 bundle must be an instance of GenSTM32Bundle&#39;</span>
-        <span class="n">msg_base_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the base bundle must be provided&#39;</span>
-        <span class="n">msg_service_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the service must be provided&#39;</span>
-        <span class="n">msg_subprocessor_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the subprocessor must be provided&#39;</span>
-        <span class="n">msg_cli_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the cli must be provided&#39;</span>
-        <span class="n">msg_base_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the base bundle must be an instance of BaseBundle&#39;</span>
-        <span class="n">msg_service_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the service must be an instance of IService&#39;</span>
-        <span class="n">msg_subprocessor_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the subprocessor must be an instance of ISubProcessor&#39;</span>
-        <span class="n">msg_cli_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the cli must be an instance of ICLI&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'gen_stm32_bundle_validator::validate(...)'</span>
+        <span class="n">msg_bundle_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the gen_stm32 bundle must be provided'</span>
+        <span class="n">msg_bundle_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the gen_stm32 bundle must be an instance of GenSTM32Bundle'</span>
+        <span class="n">msg_base_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the base bundle must be provided'</span>
+        <span class="n">msg_service_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the service must be provided'</span>
+        <span class="n">msg_subprocessor_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the subprocessor must be provided'</span>
+        <span class="n">msg_cli_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the cli must be provided'</span>
+        <span class="n">msg_base_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the base bundle must be an instance of BaseBundle'</span>
+        <span class="n">msg_service_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the service must be an instance of IService'</span>
+        <span class="n">msg_subprocessor_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the subprocessor must be an instance of ISubProcessor'</span>
+        <span class="n">msg_cli_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the cli must be an instance of ICLI'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_bundle_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">GenSTM32Bundle</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_bundle_istype</span><span class="p">)</span>
@@ -134,13 +135,13 @@
 <div class="viewcode-block" id="GenSTM32BundleValidator.is_valid">
 <a class="viewcode-back" href="../../../gen_stm32.setup.validator.html#gen_stm32.setup.validator.GenSTM32BundleValidator.is_valid">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_valid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">genstm32bundle</span><span class="p">:</span> <span class="n">GenSTM32Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">genstm32bundle</span><span class="p">:</span> <span class="n">GenSTM32Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if the genstm32bundle is valid.</span>
 
 <span class="sd">            :param genstm32bundle: The genstm32bundle to be checked.</span>
 <span class="sd">            :return: True if valid, False otherwise.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">genstm32bundle</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>
@@ -180,13 +181,13 @@
         <li class="right" >
           <a href="../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">gen_stm32 https://github.com/vroncevic/gen_stm32/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">gen_stm32 1.2.7 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">gen_stm32.setup.validator</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2026, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

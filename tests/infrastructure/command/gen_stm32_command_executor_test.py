@@ -52,3 +52,8 @@ class TestGenSTM32CommandExecutor(unittest.TestCase):
         mock_defn = Mock(spec=GenSTM32CommandDefinition)
         executor = GenSTM32CommandExecutor(mock_defn)
         self.assertIsInstance(str(executor), str)
+
+    def test_command_executor_get_definition(self) -> None:
+        mock_defn = Mock(spec=GenSTM32CommandDefinition)
+        executor = GenSTM32CommandExecutor(mock_defn)
+        self.assertEqual(executor.get_definition(), mock_defn)
